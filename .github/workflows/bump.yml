@@ -71,11 +71,18 @@ jobs:
 
       - name: Audit the cask
         if: steps.release.outputs.changed == 'true'
+        env:
+          # The online audit queries the GitHub API, whose anonymous rate limit
+          # is shared by every runner behind the same address.
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # Homebrew only audits casks inside a tap: tap this repository and
           # copy the updated cask into it before auditing by name.
           brew tap sudo-rahman/tap
+          # Homebrew refuses to load a cask from an untrusted third-party tap,
+          # and naming it in full only implies trust for install and upgrade.
+          brew trust --cask sudo-rahman/tap/ultra-explorer
           cp "$CASK" "$(brew --repository sudo-rahman/tap)/$CASK"
           brew style --cask sudo-rahman/tap/ultra-explorer
           brew audit --cask --online --strict sudo-rahman/tap/ultra-explorer
