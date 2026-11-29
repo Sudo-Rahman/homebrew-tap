@@ -15,7 +15,7 @@ cask "ultra-explorer" do
   # The application updates itself through its signed Tauri updater.
   auto_updates true
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :ventura
 
   app "Ultra Explorer.app"
 
