@@ -1,6 +1,6 @@
 cask "ultra-explorer" do
-  version "1.5.4"
-  sha256 "f7289b43847d3d49ab231f58d3f882cf74fa41ebbc4f5815e9dd160925ff6e49"
+  version "1.5.5"
+  sha256 "7c1bf548c39e2b3937c903c87dd3b54cad92cc3b265b20e52b83ce637bf50d19"
 
   url "https://github.com/Sudo-Rahman/UltraExplorer-Releases/releases/download/v#{version}/UltraExplorer_#{version}_macOS_arm64.dmg"
   name "Ultra Explorer"
